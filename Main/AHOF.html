@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHOF</title>
+    <link rel="stylesheet" href="Main_Page.css">
+</head>
+<body>
+
+    <div class="site-master-container" id="siteContainer">
+
+        <div class="navigation-panel" id="navPanel">
+            <h1 class="nav-panel-title">AHOF</h1>
+            
+            <div class="grid" id="mainGrid">
+                
+                <button class="card bg-red" data-tooltip="Click for More Info" onclick="openProfile('steven')">
+                    <img src="../Images/steven-2.jpg" alt="Steven" class="card-img">
+                    <div class="card-info">
+                        <span class="name-en">Steven</span><span class="name-kr">(스티븐)</span>
+                    </div>
+                </button>
+
+                <button class="card bg-gradient-green-red" data-tooltip="Click for More Info" onclick="openProfile('jeongwoo')">
+                    <img src="../Images/jeongwoo-2.jpg" alt="Jeongwoo" class="card-img">
+                    <div class="card-info">
+                        <span class="name-en">Jeongwoo</span><span class="name-kr">(정우)</span>
+                    </div>
+                </button>
+
+                <button class="card bg-blue" data-tooltip="Click for More Info" onclick="openProfile('woongki')">
+                    <img src="../Images/woongki-2.jpg" alt="Woongki" class="card-img">
+                    <div class="card-info">
+                        <span class="name-en">Woongki</span><span class="name-kr">(웅기)</span>
+                    </div>
+                </button>
+
+                <button class="card bg-red" data-tooltip="Click for More Info" onclick="openProfile('shuaibo')">
+                    <img src="../Images/shuaibo-3.jpg" alt="Shuaibo" class="card-img">
+                    <div class="card-info">
+                        <span class="name-en">Shuaibo</span><span class="name-kr">(슈아이보)</span>
+                    </div>
+                </button>
+
+                <button class="card bg-green" data-tooltip="Click for More Info" onclick="openProfile('han')">
+                    <img src="../Images/han-2.jpg" alt="Han" class="card-img">
+                    <div class="card-info">
+                        <span class="name-en">Han</span><span class="name-kr">(한)</span>
+                    </div>
+                </button>
+
+                <button class="card bg-red" data-tooltip="Click for More Info" onclick="openProfile('jl')">
+                    <img src="../Images/jl-2.jpg" alt="JL" class="card-img">
+                    <div class="card-info">
+                        <span class="name-en">JL</span><span class="name-kr">(제이엘)</span>
+                    </div>
+                </button>
+
+                <button class="card bg-gradient-red-green-red" data-tooltip="Click for More Info" onclick="openProfile('juwon')">
+                    <img src="../Images/juwon-2.jpg" alt="Juwon" class="card-img">
+                    <div class="card-info">
+                        <span class="name-en">Juwon</span><span class="name-kr">(주원)</span>
+                    </div>
+                </button>
+
+                <button class="card bg-gradient-blue-red" data-tooltip="Click for More Info" onclick="openProfile('chihen')">
+                    <img src="../Images/CHIHEN3.jpg" alt="Chih En" class="card-img">
+                    <div class="card-info">
+                        <span class="name-en">Chih En</span><span class="name-kr">(즈언)</span>
+                    </div>
+                </button>
+
+                <button class="card bg-red" data-tooltip="Click for More Info" onclick="openProfile('daisuke')">
+                    <img src="../Images/daisuke-2.jpg" alt="Daisuke" class="card-img">
+                    <div class="card-info">
+                        <span class="name-en">Daisuke</span><span class="name-kr">(다이스케)</span>
+                    </div>
+                </button>
+
+            </div>
+        </div>
+
+        <div class="profile-content-stage hide" id="profileStage">
+            <div class="profile-panel">
+                
+                <div class="profile-banner" id="pBanner">
+                    <button class="back-btn" onclick="closeProfile()">← Back to Grid</button>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="profile-header-block">
+                        <img src="" alt="Avatar" class="profile-avatar" id="pAvatar">
+                        <div class="social-handles" id="pSocialContainer"></div>
+                    </div>
+
+                    <div class="info-grid-top">
+                        <div><strong>Stage Name:</strong> <span id="pStageName">-</span></div>
+                        <div><strong>Birthday:</strong> <span id="pBirthday">-</span></div>
+                        <div><strong>Birth Name:</strong> <span id="pBirthName">-</span></div>
+                        <div><strong>Age:</strong> <span id="pAge">-</span></div>
+                        <div><strong>Position(s):</strong> <i><span id="pPositions">-</span></i></div>
+                        <div><strong>MBTI Type:</strong> <span id="pMBTI">-</span></div>
+                        <div><strong>Nationality:</strong> <span id="pNationality">-</span></div>
+                        <div><strong>Emoji:</strong> <span id="pEmoji">-</span></div>
+                    </div>
+
+                    <div class="info-grid-bottom">
+                        <div><strong>Zodiac Sign:</strong> <span id="pZodiac">-</span></div>
+                        <div><strong>Chinese Zodiac Sign:</strong> <span id="pChineseZodiac">-</span></div>
+                        <div><strong>Blood Type:</strong> <span id="pBloodType">-</span></div>
+                        <div><strong>Height:</strong> <span id="pHeight">-</span></div>
+                        <div><strong>Weight:</strong> <span id="pWeight">-</span></div>
+                        <div><strong>Nationality:</strong> <span id="pNationality2">-</span></div>
+                    </div>
+
+                    <div class="about-section">
+                        <h3 id="pAboutHeader">About:</h3>
+                        <ul id="pAboutList"></ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const memberData = {
+            steven: {
+                stageName: "Steven (스티븐)", birthName: "Steven Kim", positions: "Leader",
+                birthday: "January 17, 2000", age: "26", mbti: "INFP", zodiac: "Capricorn", chineseZodiac: "Rabbit",
+                bloodType: "A", height: "176 cm (5'9\")", weight: "63 kg (138 lbs)", nationality: "Korean-Australian", emoji: "😅",
+                avatar: "../Images/steven-2.jpg", banner: "../Images/AHOF.jpg",
+                socials: { instagram: { handle: "@steven_3051_", url: "https://instagram.com/steven_3051_" } },
+                about: ["___.", "___.", "___."]
+            },
+            jeongwoo: {
+                stageName: "Jeongwoo (정우)", birthName: "Seo Jeong Woo (서정우)", positions: "N/A",
+                birthday: "September 6, 2001", age: "24", mbti: "ISTJ / ESTJ", zodiac: "Virgo", chineseZodiac: "Snake",
+                bloodType: "N/A", height: "N/A", weight: "N/A", nationality: "Korean", emoji: "😜",
+                avatar: "../Images/Jeongwoo_Profile.jpg", banner: "../Images/Jeongwoo_Background.jpg",
+                socials: { 
+                    "Instagram (1)": { handle: "@906.woo", url: "https://instagram.com/906.woo" },
+                    "Instagram (2)": { handle: "@ooooeoes", url: "https://instagram.com/ooooeoes" }
+                },
+                about: ["___.", "___.", "___."]
+            },
+            woongki: {
+                stageName: "Woongki (웅기)", birthName: "Cha Woong Ki (차웅기)", positions: "All-Rounder",
+                birthday: "April 23, 2002", age: "24", mbti: "ENFP", zodiac: "Taurus", chineseZodiac: "Horse",
+                bloodType: "B", height: "175 cm (5'9\")", weight: "56 kg (123 lbs)", nationality: "Korean", emoji: "🐤",
+                avatar: "../Images/woongki-2.jpg", banner: "../Images/AHOF.jpg",
+                socials: { 
+                    instagram: { handle: "@chawoongki", url: "https://instagram.com/chawoongki" }, 
+                    x: { handle: "@chajaedol", url: "https://x.com/chajaedol" },
+                    tiktok: { handle: "@woongkiofficial", url: "https://tiktok.com/@woongkiofficial" },
+                    "YouTube": { handle: "@woongkiofficial", url: "https://youtube.com/@woongkiofficial" },
+                    "YouTube (Web Show)": { handle: "@mnf-pack", url: "https://youtube.com/@mnf-pack" }
+                },
+                about: ["___.", "___.", "___."]
+            },
+            shuaibo: {
+                stageName: "Shuaibo (슈아이보)", birthName: "Zhang Shuai Bo (张帅博)", positions: "N/A",
+                birthday: "July 2, 2002", age: "23", mbti: "ESFP (Previous: ESTP)", zodiac: "Cancer", chineseZodiac: "Horse",
+                bloodType: "N/A", height: "185 cm (6'0\")", weight: "69 kg (152 lbs)", nationality: "Chinese", emoji: "🎁",
+                avatar: "../Images/shuaibo-3.jpg", banner: "../Images/AHOF.jpg",
+                socials: { 
+                    instagram: { handle: "@zhangshuaibozz", url: "https://instagram.com/zhangshuaibozz" }, 
+                    weibo: { handle: "张帅博的微博", url: "https://weibo.com/u/7468165507" } 
+                },
+                about: ["___.", "___.", "___."]
+            },
+            han: {
+                stageName: "Han (한)", birthName: "Park Han (박한)", positions: "Main Vocalist",
+                birthday: "September 25, 2003", age: "22", mbti: "ISTP", zodiac: "Libra", chineseZodiac: "Goat",
+                bloodType: "N/A", height: "N/A", weight: "N/A", nationality: "Korean", emoji: "😶",
+                avatar: "../Images/han-2.jpg", banner: "../Images/AHOF.jpg",
+                socials: { instagram: { handle: "@qkrhan", url: "https://instagram.com/qkrhan" } },
+                about: ["___.", "___.", "___."]
+            },
+            jl: {
+                stageName: "JL (제이엘)", birthName: "Jay Lawrence Gaspar", positions: "Main Vocalist, Visual, Center",
+                birthday: "April 21, 2004", age: "22", mbti: "ENFP (Previous: ISFP-T)", zodiac: "Taurus", chineseZodiac: "Monkey",
+                bloodType: "N/A", height: "N/A", weight: "N/A", nationality: "Filipino", emoji: "😲",
+                avatar: "../Images/jl-2.jpg", banner: "../Images/AHOF.jpg",
+                socials: { instagram: { handle: "@gasparjl", url: "https://instagram.com/gasparjl" } },
+                about: ["___.", "___.", "___."]
+            },
+            juwon: {
+                stageName: "Juwon (주원)", birthName: "Park Ju Won (박주원)", positions: "N/A",
+                birthday: "July 24, 2006", age: "19", mbti: "ISFP", zodiac: "Leo", chineseZodiac: "Dog",
+                bloodType: "N/A", height: "N/A", weight: "N/A", nationality: "Korean", emoji: "😲",
+                avatar: "../Images/juwon-2.jpg", banner: "../Images/AHOF.jpg",
+                socials: {},
+                about: ["___.", "___.", "___."]
+            },
+            chihen: {
+                stageName: "Chih En (즈언)", birthName: "Chien Chih En (簡志恩)", positions: "Visual",
+                birthday: "October 28, 2006", age: "19", mbti: "ENTJ", zodiac: "Scorpio", chineseZodiac: "Dog",
+                bloodType: "N/A", height: "176 cm (5'9\")", weight: "N/A", nationality: "Taiwanese", emoji: "🐰",
+                avatar: "../Images/Chih-En_Profile.jpg", 
+                banner: "../Images/Chih-En_Background.jpg", 
+                socials: { tiktok: { handle: "@j.niity_", url: "https://www.tiktok.com/@j.niity_" } },
+                about: [
+                    "Company: <strong>Bill Entertainment.</strong>",
+                    "He was born in <strong>Taipei, Taiwan.</strong>",
+                    "He can speak <strong>Mandarin</strong> and <strong>Korean</strong>.",
+                    "His goal is to become someone who <i>delivers messages through his performances</i>.",
+                    "He is a member of the trainee group <strong>Bill Ent Boys</strong> .",
+                    "He’s quite clumsy and <b><i>frequently trips over nothing</i></b> in the dorm.",
+                    "Chih En enjoys reading <i>classic novels</i> and <i>poetry</i> in his free time.",
+                    "He has a secret habit of <i>underlining his favorite lines</i> and sometimes <b><i>quotes</i></b> them without people realizing.",
+                    "Chih En always feels awkward when <b>holding a selfie camera</b>.",
+                    "He has written and composed several ballads that have never been released. He sometimes plays them late at night on his guitar but has yet to share them with fans.",
+                    "Chihen can play the harmonica, which he learned from his grandfather as a child and still plays it occasionally when he’s homesick.",
+                    "Before deciding on an idol career, Chihen briefly considered becoming a stage actor and participated in a few school plays.",
+                    "Chihen enjoys going for late-night walks by himself, usually when the streets are quiet, to clear his mind.",
+                    "During recording sessions or meetings, Chihen doodles small sketches or cartoon faces in the margins of his notes to help him focus.",
+                    "He loves to collect miniature plush toys, especially animal characters. He keeps them hidden in his bed area and arranges them before sleeping.",
+                    "He has a weird habit of combining random snacks like chips dipped in yogurt or eating plain bread with spicy sauce",
+                    "Chihen keeps a small plant by his window and occasionally talks to it when he’s alone.",
+                    "He has a habit of zoning out when there are too many people talking at once, but he always remembers the important parts.",
+                    "Chihen feels calmer and more creative when it rains.",
+                    "He is always the last AHOF member to wake up in the dorm on off-days, no matter how many alarms ring.",
+                    "His BGM is “A Journey” by Wonpil.",
+                    "He is close with TWS‘ Kyungmin since they trained together at <strong>Pledis</strong>.",
+                    "He used to be under <strong>Pledis Entertainment</strong>.",
+                    "He thinks his deer-like eyes are the best part of his face.",
+                    "Chih En’s representative number is 28, because it’s his birthday.",
+                    "If he were reborn as an animal, he would choose to be a puppy.",
+                    "Chih En’s nickname is Universe’s Handsome Boy.",
+                    "Chih En’s representative emoji is 🐰, because he looks like a rabbit.",
+                    "His competitiveness gets activated when he sees a part of him that is lacking, which makes him want to become better.",
+                    "His stage power is his ability to convey emotions through his performance.",
+                    "During Universe League, he was initially part of the <span style='background-color: #87cefa; color: #333; padding: 0px 4px; font-weight: bold;'>Team Beat</span>, then traded to the <span style='background-color: #ffb3b3; color: #333; padding: 0px 4px; font-weight: bold;'>Team Rhythm</span>, which ranked first place on the show and won the “Prism Cup”.",
+                    "He had 146,731 votes in the <strong>Universe League</strong> final.",
+                    "On September 16, 2025, it was announced that Chih En would go on a temporary hiatus due to health reasons and would need time to rest. He resumed his activities in early January 2026."
+                ]
+            },
+            daisuke: {
+                stageName: "Daisuke (다이스케)", birthName: "Miyazaki Daisuke (宮崎大輔)", positions: "Maknae",
+                birthday: "December 25, 2009", age: "16", mbti: "ENFP", zodiac: "Capricorn", chineseZodiac: "Ox",
+                bloodType: "N/A", height: "171 cm (5'7\")", weight: "N/A", nationality: "Japanese", emoji: "😃",
+                avatar: "../Images/daisuke-2.jpg", banner: "../Images/AHOF.jpg",
+                socials: { instagram: { handle: "@daisuke._.daisuke25", url: "https://instagram.com/daisuke._.daisuke25" } },
+                about: ["___.", "___.", "___."]
+            }
+        };
+
+        function openProfile(memberKey) {
+            const data = memberData[memberKey];
+            if (!data) return;
+
+            const profilePanel = document.querySelector('.profile-panel');
+            const profileStage = document.getElementById('profileStage');
+
+            if (!profileStage.classList.contains('hide')) {
+                profilePanel.classList.remove('slide-in');
+                profilePanel.classList.add('slide-out');
+
+                setTimeout(() => {
+                    updateProfileData(data);
+                    profilePanel.classList.remove('slide-out');
+                    
+                    setTimeout(() => {
+                        profilePanel.classList.add('slide-in');
+                    }, 50);
+                    
+                    profileStage.scrollTo(0, 0);
+                }, 400);
+            } else {
+                updateProfileData(data);
+                document.getElementById('siteContainer').classList.add('split-mode-active');
+                profileStage.classList.remove('hide');
+                
+                setTimeout(() => {
+                    profilePanel.classList.add('slide-in');
+                }, 50);
+                
+                profileStage.scrollTo(0, 0);
+            }
+        }
+
+        function updateProfileData(data) {
+            document.getElementById('pStageName').innerText = data.stageName;
+            document.getElementById('pBirthName').innerText = data.birthName;
+            document.getElementById('pPositions').innerText = data.positions;
+            document.getElementById('pBirthday').innerText = data.birthday;
+            document.getElementById('pAge').innerText = data.age;
+            document.getElementById('pMBTI').innerText = data.mbti;
+            document.getElementById('pNationality').innerText = data.nationality;
+            document.getElementById('pNationality2').innerText = data.nationality;
+            document.getElementById('pEmoji').innerText = data.emoji;
+            document.getElementById('pZodiac').innerText = data.zodiac;
+            document.getElementById('pChineseZodiac').innerText = data.chineseZodiac;
+            document.getElementById('pBloodType').innerText = data.bloodType;
+            document.getElementById('pHeight').innerText = data.height;
+            document.getElementById('pWeight').innerText = data.weight;
+
+            document.getElementById('pAvatar').src = data.avatar;
+            document.getElementById('pBanner').style.backgroundImage = `url('${data.banner}')`;
+
+            const cleanName = data.stageName.split(' (')[0]; 
+            document.getElementById('pAboutHeader').innerText = `${cleanName} Facts:`;
+
+            const socialContainer = document.getElementById('pSocialContainer');
+            socialContainer.innerHTML = ''; 
+            const channels = Object.keys(data.socials);
+            
+            if (channels.length === 0) {
+                socialContainer.innerHTML = '<div><em>No social profiles listed</em></div>';
+            } else {
+                channels.forEach(chanKey => {
+                    const socialInfo = data.socials[chanKey];
+                    const row = document.createElement('div');
+                    const prettyLabel = chanKey.charAt(0).toUpperCase() + chanKey.slice(1);
+                    row.innerHTML = `<strong>${prettyLabel}:</strong> <a href="${socialInfo.url}" target="_blank">${socialInfo.handle}</a>`;
+                    socialContainer.appendChild(row);
+                });
+            }
+
+            const aboutList = document.getElementById('pAboutList');
+            aboutList.innerHTML = '';
+            data.about.forEach(text => {
+                const li = document.createElement('li');
+                li.innerHTML = text;
+                aboutList.appendChild(li);
+            });
+        }
+
+        function closeProfile() {
+            const profilePanel = document.querySelector('.profile-panel');
+            profilePanel.classList.remove('slide-in', 'slide-out');
+            
+            document.getElementById('siteContainer').classList.remove('split-mode-active');
+            document.getElementById('profileStage').classList.add('hide');
+            
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
